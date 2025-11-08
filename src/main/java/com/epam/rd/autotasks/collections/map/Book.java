@@ -29,10 +29,13 @@ public class Book implements Comparable<Book> {
 
     @Override
     public boolean equals(Object o) {
-        if (this == o) return true;
-        if (o == null || getClass() != o.getClass()) return false;
+        if (this == o)
+            return true;
+        if (o == null || getClass() != o.getClass())
+            return false;
         Book book = (Book) o;
-        return Objects.equals(title, book.title) && Objects.equals(genres, book.genres) && Objects.equals(cost, book.cost);
+        return Objects.equals(title, book.title) && Objects.equals(genres, book.genres)
+                && Objects.equals(cost, book.cost);
     }
 
     @Override
@@ -53,17 +56,36 @@ public class Book implements Comparable<Book> {
      * The natural ordering is by title in ascending order,
      * then by cost in ascending order with {@code null}s at the end.
      *
-     * @param   o the object to be compared.
-     * @return  a negative integer, zero, or a positive integer as this object
-     *          is less than, equal to, or greater than the specified object.
+     * @param o the object to be compared.
+     * @return a negative integer, zero, or a positive integer as this object
+     *         is less than, equal to, or greater than the specified object.
      *
      * @throws NullPointerException if the specified object is null
-     * @throws ClassCastException if the specified object's type prevents it
-     *         from being compared to this object.
+     * @throws ClassCastException   if the specified object's type prevents it
+     *                              from being compared to this object.
      */
     @Override
     public int compareTo(Book o) {
         // place your code here
-        return 0;
+
+        if (o == null) {
+            throw new NullPointerException();
+        }
+
+        int titleComparison = this.title.compareTo(o.title);
+        if (titleComparison != 0) {
+            return titleComparison;
+        }
+
+        if (this.cost == null && o.cost == null) {
+            return 0;
+        } else if (this.cost == null) {
+            return 1; // nulls go to the end
+        } else if (o.cost == null) {
+            return -1;
+        }
+
+        return this.cost.compareTo(o.cost);
+
     }
 }

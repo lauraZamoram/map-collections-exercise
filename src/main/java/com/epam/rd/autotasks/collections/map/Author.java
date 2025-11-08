@@ -21,8 +21,10 @@ public class Author implements Comparable<Author> {
 
     @Override
     public boolean equals(Object o) {
-        if (this == o) return true;
-        if (o == null || getClass() != o.getClass()) return false;
+        if (this == o)
+            return true;
+        if (o == null || getClass() != o.getClass())
+            return false;
         Author author = (Author) o;
         return Objects.equals(firstName, author.firstName) && Objects.equals(lastName, author.lastName);
     }
@@ -41,18 +43,29 @@ public class Author implements Comparable<Author> {
      * The natural ordering is by first name in ascending order,
      * then by last name in ascending order.
      *
-     * @param   o the object to be compared.
-     * @return  a negative integer, zero, or a positive integer as this object
-     *          is less than, equal to, or greater than the specified object.
+     * @param o the object to be compared.
+     * @return a negative integer, zero, or a positive integer as this object
+     *         is less than, equal to, or greater than the specified object.
      *
      * @throws NullPointerException if the specified object is null
-     * @throws ClassCastException if the specified object's type prevents it
-     *         from being compared to this object.
+     * @throws ClassCastException   if the specified object's type prevents it
+     *                              from being compared to this object.
      */
 
     @Override
     public int compareTo(Author o) {
         // place your code here
-        return 0;
+
+        if (o == null) {
+            throw new NullPointerException("Compared Author is null");
+        }
+
+        int firstNameComparison = this.firstName.compareTo(o.firstName);
+        if (firstNameComparison != 0) {
+            return firstNameComparison;
+        }
+
+        return this.lastName.compareTo(o.lastName);
+
     }
 }
